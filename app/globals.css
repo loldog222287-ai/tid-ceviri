@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0f3460;
+  --color-primary-light: #16213e;
+  --color-primary-dark: #1a1a2e;
+  --color-accent: #e94560;
+  --color-accent-light: #ff6b6b;
+  --color-surface: #f8f9fa;
+  --color-surface-dark: #1a1a2e;
+  --font-sans: 'Inter', 'Noto Sans', system-ui, sans-serif;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar custom */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
+}
+
+/* Dark mode transitions */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Chat mesaj animasyonu */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+/* Isaret karti hover efekti */
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: var(--color-accent);
+  }
+  50% {
+    border-color: var(--color-primary);
+  }
+}
+
+.sign-card-hover:hover {
+  animation: pulse-border 1.5s ease-in-out infinite;
+}
